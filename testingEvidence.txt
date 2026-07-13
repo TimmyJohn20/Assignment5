@@ -1,0 +1,82 @@
+Testing Evidence
+
+GET all 
+
+    curl.exe -i http://localhost:3000/api/resources
+
+    HTTP/1.1 200 OK
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: 95
+    ETag: W/"5f-3oCIrmqL6zuRBAIjl5kxbs/9X+A"
+    Date: Mon, 13 Jul 2026 22:40:22 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+
+    [{"id":1,"name":"First Item","completed":false},{"id":2,"name":"Second Item","completed":true}]
+
+GET one
+
+    curl.exe -i http://localhost:3000/api/resources/1
+
+    HTTP/1.1 200 OK
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: 46
+    ETag: W/"2e-KThyWLTQ5Ah50MU4yeGS6XyvEQM"
+    Date: Mon, 13 Jul 2026 22:43:20 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+
+GET missing
+
+    curl.exe -i http://localhost:3000/api/resources/999
+
+    HTTP/1.1 404 Not Found
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: 30
+    ETag: W/"1e-BQ/ntIlGyEoqb4YfgLEMv46EwWQ"
+    Date: Mon, 13 Jul 2026 22:44:49 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+
+    {"error":"Resource not found"}
+
+POST
+
+    curl.exe -i -X POST http://localhost:3000/api/resources -H "Content-Type: application/json" -d "@body.json"
+
+    HTTP/1.1 201 Created
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: 45
+    ETag: W/"2d-klA81MJTcwDkIbbZUknGcai+yWI"
+    Date: Mon, 13 Jul 2026 22:57:14 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+
+PUT
+
+    curl.exe -i -X PUT http://localhost:3000/api/resources/1 -H "Content-Type: application/json" -d "@update.json"
+
+    HTTP/1.1 200 OK
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: 45
+    ETag: W/"2d-GKtYqmsv2CLrRlgZnmpnLKiLZhs"
+    Date: Mon, 13 Jul 2026 23:01:12 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+
+    {"id":1,"name":"First Item","completed":true}
+
+DELETE
+
+    curl.exe -i -X DELETE http://localhost:3000/api/resources/1
+
+    HTTP/1.1 204 No Content
+    X-Powered-By: Express
+    Date: Mon, 13 Jul 2026 23:04:26 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5

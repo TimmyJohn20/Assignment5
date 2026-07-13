@@ -1,0 +1,24 @@
+{
+  "name": "assignment5",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TimmyJohn20/Assignment5.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/TimmyJohn20/Assignment5/issues"
+  },
+  "homepage": "https://github.com/TimmyJohn20/Assignment5#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
